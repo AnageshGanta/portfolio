@@ -95,13 +95,23 @@
 <div class="sectionhead"><h2>Beyond work<span>.</span></h2><small>03 / Interests</small></div>
 <div class="split"><details class="markets"><summary>Financial markets</summary>
 <div class="study">
-  <div>
-    <small>TradingView · Pine Script v5</small>
-    <h3>My custom indicators</h3>
-    <p>I built these indicators to help me make two difficult calls. When do I step away from a rally? And when is a selloff worth buying?</p>
-    <p>They’ve helped me get out ahead of sharp drops and spot buying opportunities when fear was driving others to sell.</p>
-    <h4>All in One</h4>
-    <p>I designed All in One to work across timeframes, from hourly Bitcoin swings to daily moves in stocks like NVIDIA. My green bands and FibMA give me a longer view of the market cycle.</p>
+  <div class="indicators" aria-live="polite">
+    <small>TradingView · Pine Script</small>
+    <div>
+      <h3>Skalpyr</h3>
+      <p>I built Skalpyr to spot potential turning points across all chart timeframes, from intraday moves in Bitcoin to multi-day swings in the stock market.</p>
+      <p>It brings price action, momentum and money flow together in a single alert. I can follow a rally on the 12-hour chart, then switch to the hourly view to see where the move begins to lose strength.</p>
+    </div>
+    <div hidden>
+      <h3>Green Bands</h3>
+      <p>I built the green bands specifically to identify a potential Bitcoin bottom. The lower edge is my downside target.</p>
+      <p>When many traders thought the bottom was already in, my target was still lower. Bitcoin continued down to the lower band and bounced as soon as it touched it.</p>
+    </div>
+    <div hidden>
+      <h3>FibMA</h3>
+      <p>I use the purple FibMA line as a price target during deep Bitcoin selloffs. In this decline, I was watching for price to reach that line before looking for a reversal.</p>
+      <p>Bitcoin touched my target and bounced. The long view shows the distance price had to travel before that happened.</p>
+    </div>
   </div>
   <div class="charts" role="group" aria-label="TradingView chart studies">
     <div class="chart-tabs" aria-label="Choose a chart">
@@ -110,16 +120,52 @@
     </div>
     <button class="chart-open" aria-label="Enlarge selected chart"><img src="assets/markets/btc-12h.png" loading="lazy" alt="Bitcoin 12-hour chart with red sell markers near two highs and green buy markers along the decline"><span>Expand ↗</span></button>
     <div aria-live="polite" class="chart-notes">
-      <div><h4>Bitcoin · Before the selloff</h4><p>On the 12-hour chart, sell signals cluster near two major peaks before Bitcoin’s steep decline.</p></div>
-      <div hidden><h4>Bitcoin · A closer look</h4><p>The hourly chart brings the timing into focus. The red signals cluster around a local high just before the pullback.</p></div>
-      <div hidden><h4>NVIDIA · Buying into fear</h4><p>Green signals cluster near the December low, just as a steep selloff gives way to a rebound.</p></div>
-      <div hidden><h4>Bitcoin · My custom green bands</h4><p>I built these bands to put a sudden drop in the context of several market cycles.</p></div>
-      <div hidden><h4>Bitcoin · My custom FibMA</h4><p>The purple line is my FibMA. It gave me a long-term reference point as Bitcoin sold off toward it.</p></div>
+      <div><h4>Bitcoin · Selling the top</h4><p>The 12-hour chart shows two clusters of sell signals near the highs. Skalpyr helped me sell at the top and spot opportunities to trade the rebounds that followed during the bear market.</p></div>
+      <div hidden><h4>Bitcoin · Trading the bear market</h4><p>On the hourly chart, the sell signals bunch up around a local peak just before a pullback. Trading these shorter swings helped me make numerous profitable trades even as the broader trend pointed down.</p></div>
+      <div hidden><h4>NVIDIA · From crypto to equities</h4><p>Skalpyr has also worked exceptionally well for me in stocks. On NVIDIA’s daily chart, the green signals clustered near the December low just before the rebound.</p></div>
+      <div hidden><h4>Bitcoin · The bottom I was watching</h4><p>The final candle’s lower wick reaches the bottom band. The space between that wick and the candle body shows the rebound from my target.</p></div>
+      <div hidden><h4>Bitcoin · A touch and a bounce</h4><p>At the far right, the selloff reaches my purple target line before price turns back up.</p></div>
     </div>
-    <small>TradingView snapshots with multiple indicators. Selected examples only. No trade history or backtest is shown.</small>
+    <small>Selected TradingView charts. I’m describing my own experience. The charts don’t verify trade results or predict future returns.</small>
   </div>
 </div></details>
-<details><summary>Automotive performance</summary><p>I enjoy tuning and modifying cars. What interests me most is how the parts work together, from the way a tune changes throttle response to how a suspension setup affects grip through a corner.</p></details></div>
+<details class="garage"><summary>Automotive performance</summary>
+<div class="garage-nav switch" role="group" aria-label="Choose a build">
+  <button aria-pressed="true" data-build="audi">Audi A5</button>
+  <button aria-pressed="false" data-build="amg">AMG C 43</button>
+</div>
+<div class="build">
+  <div class="garage-photos">
+    <button class="garage-main" aria-label="Enlarge car photo"><img loading="lazy" src="assets/garage/pair.webp" alt="Red Audi A5 and black Mercedes-AMG C 43 at sunset"><span>Expand ↗</span></button>
+    <div class="thumbs" aria-label="Build photographs"></div>
+  </div>
+  <div class="build-notes" data-car="audi">
+    <small>2014 · Current build</small>
+    <h3>Audi A5 quattro S line</h3>
+    <p>I paired an APR Stage 1 tune with an IE intercooler and an AWE Touring exhaust. The carbon fiber, gloss black trim and powder-coated wheels carry the contrast of red and black from the bodywork into the cabin.</p>
+    <div class="parts">
+      <details open><summary>Engine &amp; drivetrain</summary><ul>
+        <li>APR Stage 1 tune</li><li>IE intercooler</li><li>CTS Turbo inlet hose</li><li>AWE Touring exhaust</li><li>K&amp;N engine air filter</li><li>Snow screen delete</li><li>Turbo muffler delete</li><li>Transmission mount insert</li>
+      </ul></details>
+      <details><summary>Bodywork &amp; wheels</summary><ul>
+        <li>Carbon fiber diffuser</li><li>Carbon fiber mirror caps</li><li>Carbon fiber spoiler</li><li>Gloss black badges and emblems</li><li>Front lip</li><li>Side skirts</li><li>Rear spats</li><li>Powder-coated wheels</li><li>Painted calipers</li><li>Audi valve stem caps</li>
+      </ul></details>
+      <details><summary>Lighting &amp; tint</summary><ul>
+        <li>Ceramic window tint</li><li>Taillight tint</li><li>Amber delete tint</li><li>Dynamic turn signals</li><li>Puddle lights</li><li>LED interior lights</li><li>LED fog lights</li><li>LED license plate lights</li>
+      </ul></details>
+      <details><summary>Cabin &amp; coding</summary><ul>
+        <li>Carbon fiber door trim wrap</li><li>Carbon fiber console slider</li><li>S line seat belt covers</li><li>K&amp;N cabin filter</li><li>OBDeleven PRO programming</li>
+      </ul></details>
+    </div>
+    <div class="wishlist"><small>Under consideration</small><p>034Motorsport front control arms, H&amp;R Sport springs and 20 × 10.5-inch wheels.</p></div>
+  </div>
+  <div class="build-notes" data-car="amg" hidden>
+    <small>2020 · Build in progress</small>
+    <h3>Mercedes-AMG C 43</h3>
+    <p>These early photos show the C 43 alongside my A5. The rear three-quarter view shows the spoiler following the trunk line above the red taillights and quad exhaust tips.</p>
+  </div>
+</div>
+</details></div>
 </section>
 <footer id="contact"><div class="wrap"><small>04 / Contact</small><h2>Let’s talk<span>.</span></h2><p>I’m open to roles and collaborations in technical operations, business analysis, workflow automation and market research.</p>
 <a class="email" href="mailto:Anagesh.Ganta@Gmail.com">Anagesh.Ganta@Gmail.com ↗</a>
@@ -177,4 +223,7 @@
   <a target="_blank" rel="noopener">Original ↗</a><button aria-label="Close chart">×</button></div>
   <img alt="">
 </dialog>
+<dialog id="garage-view" aria-label="Build gallery"><div>
+<button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button><button aria-label="Close photo">×</button>
+</div><img alt=""></dialog>
 </body></html>

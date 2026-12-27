@@ -90,6 +90,8 @@ const [previousChart,nextChart,closeChart] = chartView.querySelectorAll('button'
 let selectedChart = 0;
 function showChart(index) {
   selectedChart = (index + charts.length) % charts.length;
+  const indicator = selectedChart < 3 ? 0 : selectedChart - 2;
+  document.querySelectorAll('.indicators>div').forEach((item,i)=>item.hidden=i!==indicator);
   const [file,alt] = charts[selectedChart];
   const url = 'assets/markets/' + file + '.png';
   chartTabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===selectedChart)));
@@ -114,3 +116,59 @@ chartView.onkeydown=e=>{
   if(e.key==='ArrowRight')nextChart.click();
 };
 chartView.onclick=e=>{if(e.target===chartView)chartView.close()};
+
+const builds = {
+  audi: [
+    ['pair','Red Audi A5 in front of the black AMG at sunset'],
+    ['front','Front view of the A5 with gloss black badges and a front lip'],
+    ['workshop','Audi A5 with the hood open in the workshop']
+  ],
+  amg: [
+    ['amg','Rear three-quarter view of the black Mercedes-AMG C 43'],
+    ['pair','Mercedes-AMG C 43 alongside the red Audi A5']
+  ]
+};
+const garageView=document.querySelector('#garage-view');
+const garageMain=document.querySelector('.garage-main');
+const thumbnails=document.querySelector('.thumbs');
+const buildTabs=document.querySelectorAll('[data-build]');
+let photos,photoIndex;
+function showPhoto(index){
+  photoIndex=(index+photos.length)%photos.length;
+  const [file,alt]=photos[photoIndex];
+  for(const img of [garageMain.querySelector('img'),garageView.querySelector('img')]){
+    img.src='assets/garage/'+file+'.webp';
+    img.alt=alt;
+  }
+  garageView.querySelector('span').textContent=(photoIndex+1)+' / '+photos.length;
+  Array.from(thumbnails.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===photoIndex)));
+}
+function showBuild(id){
+  photos=builds[id];
+  buildTabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.build===id)));
+  document.querySelectorAll('[data-car]').forEach(el=>el.hidden=el.dataset.car!==id);
+  thumbnails.replaceChildren(...photos.map(([file,alt],i)=>{
+    const button=document.createElement('button');
+    const img=new Image();
+    img.src='assets/garage/'+file+'.webp';
+    img.alt=alt;
+    button.append(img);
+    button.onclick=()=>showPhoto(i);
+    return button;
+  }));
+  showPhoto(0);
+}
+document.querySelector('.garage').addEventListener('toggle',e=>{
+  if(e.target.open && !photos)showBuild('audi');
+});
+buildTabs.forEach(b=>b.onclick=()=>showBuild(b.dataset.build));
+garageMain.onclick=()=>garageView.showModal();
+const [prevPhoto,nextPhoto,exitPhoto]=garageView.querySelectorAll('button');
+prevPhoto.onclick=()=>showPhoto(photoIndex-1);
+nextPhoto.onclick=()=>showPhoto(photoIndex+1);
+exitPhoto.onclick=()=>garageView.close();
+garageView.onkeydown=e=>{
+  if(e.key==='ArrowRight')nextPhoto.click();
+  if(e.key==='ArrowLeft')prevPhoto.click();
+};
+garageView.onclick=e=>{if(e.target===garageView)garageView.close()};
