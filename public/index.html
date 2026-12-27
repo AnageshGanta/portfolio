@@ -93,7 +93,32 @@
 </section>
 <section class="wrap ruled" id="interests">
 <div class="sectionhead"><h2>Beyond work<span>.</span></h2><small>03 / Interests</small></div>
-<div class="split"><details><summary>Financial markets</summary><p>I study market structure and liquidity, including how they work in decentralized finance. I prototype custom indicators and alerts to turn an observation about price movement into a rule I can test.</p></details>
+<div class="split"><details class="markets"><summary>Financial markets</summary>
+<div class="study">
+  <div>
+    <small>TradingView · Pine Script v5</small>
+    <h3>All in One</h3>
+    <p>I built All in One to bring several signals into one place. I use it to spot potential exits before sharp declines and to look for entries when selling pressure starts to ease.</p>
+    <h4>How I read a setup</h4>
+    <p>When price touches or crosses a band, the indicator checks whether it closes back inside that boundary. It then looks for agreement between RSI, the Money Flow Index, the stochastic oscillator and a separate indicator I connect in TradingView.</p>
+    <p>When the conditions align, the script marks the setup and draws Fibonacci levels from recent price extremes. If price repeatedly closes beyond the invalidation level, the script clears those levels.</p>
+  </div>
+  <div class="charts" role="group" aria-label="TradingView chart studies">
+    <div class="chart-tabs" aria-label="Choose a chart">
+      <button aria-pressed="true">BTC · 12h</button><button aria-pressed="false">NVDA · 1D</button>
+      <button aria-pressed="false">BTC · 1h</button><button aria-pressed="false">Bands</button><button aria-pressed="false">Volume</button>
+    </div>
+    <button class="chart-open" aria-label="Enlarge selected chart"><img src="assets/markets/btc-12h.png" loading="lazy" alt="Bitcoin 12-hour chart with red sell markers near two highs and green buy markers along the decline"><span>Expand ↗</span></button>
+    <div aria-live="polite" class="chart-notes">
+      <div><h4>Bitcoin · Two peaks and a selloff</h4><p>Red sell markers sit near two peaks above $120,000. Green buy markers appear at several points on the way down, including near the low on the right. The earlier ones show why I keep checking whether a setup still holds.</p></div>
+      <div hidden><h4>NVIDIA · A rebound after a steep drop</h4><p>Green buy markers cluster near the December low before the rebound. The earlier red markers came months before the highest price on this chart, so timing matters even when the direction looks right in hindsight.</p></div>
+      <div hidden><h4>Bitcoin · A shorter window</h4><p>On the hourly chart, a cluster of red markers precedes a pullback. Price then recovers and makes a higher high. I compare this view with longer timeframes to separate short reversals from broader shifts.</p></div>
+      <div hidden><h4>Bitcoin · The wider cycle</h4><p>I use this separate green band overlay for context. The last candle reaches the lower edge, a useful comparison with earlier stretches when price traded near or below the band.</p></div>
+      <div hidden><h4>Bitcoin · Price and volume</h4><p>This view strips away the entry and exit labels. I compare the volume bars under each selloff with the distance between price and the long-term magenta curve.</p></div>
+    </div>
+    <small>TradingView snapshots with multiple indicators. Selected examples only. No trade history or backtest is shown.</small>
+  </div>
+</div></details>
 <details><summary>Automotive performance</summary><p>I enjoy tuning and modifying cars. What interests me most is how the parts work together, from the way a tune changes throttle response to how a suspension setup affects grip through a corner.</p></details></div>
 </section>
 <footer id="contact"><div class="wrap"><small>04 / Contact</small><h2>Let’s talk<span>.</span></h2><p>I’m open to roles and collaborations in technical operations, business analysis, workflow automation and market research.</p>
@@ -147,4 +172,9 @@
 <h3>Hand off only what belongs on each channel</h3>
 <p>The Clipboard API pairs the headline with the YouTube description or thumbnail brief. For social posts, it leaves internal labels behind. A single Markdown export bundles all four drafts for review before manual publishing.</p>
 <button class="workflow-link" data-model="3">Explore the editorial workflow ↑</button></template>
+<dialog id="chart-view" aria-label="Enlarged TradingView chart">
+  <div><button aria-label="Previous chart">←</button><strong></strong><button aria-label="Next chart">→</button>
+  <a target="_blank" rel="noopener">Original ↗</a><button aria-label="Close chart">×</button></div>
+  <img alt="">
+</dialog>
 </body></html>

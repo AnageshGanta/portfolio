@@ -199,3 +199,29 @@ dialog{width:min(92%,690px);padding:0;overflow:hidden}
 .workflow-link{font-size:15px;font-weight:700;color:var(--accent);padding:12px 0}
 .workflow-link:hover{color:white}
 @media(max-width:520px){#content{padding:36px 20px 22px}#content h2{font-size:32px}.example{padding:15px}.switch button{padding:7px 10px}.explore-cue{font-size:11px}}
+#interests .split:has(.markets[open]){display:block}
+.study{display:grid;grid-template-columns:1fr 1.6fr;gap:5%;padding:32px 0 24px}
+.study>div{min-width:0}
+.study h3{font-size:clamp(30px,3vw,46px);margin-top:8px}
+.study h4{margin:22px 0 6px;font-size:18px}
+.study p{font-size:16px;margin:10px 0 16px}
+.study small{color:var(--accent)}
+.charts{align-self:start;background:#0e0e17;border:1px solid var(--rule);border-radius:18px;padding:18px}
+.chart-tabs,#chart-view>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chart-tabs button,#chart-view button,#chart-view a{font:13px Plex,monospace;color:#cdcddd;padding:9px 12px;border:1px solid #353549;border-radius:24px}
+.chart-tabs [aria-pressed=true],.chart-tabs button:hover,#chart-view button:hover,#chart-view a:hover{color:#52eeff;background:#103040;border-color:#216073}
+.chart-open{width:100%;position:relative;margin-top:15px;cursor:zoom-in}
+.chart-open img{width:100%;aspect-ratio:1.97;object-fit:contain;display:block;border-radius:9px;background:#090911}
+.chart-open span{position:absolute;right:8px;bottom:9px;padding:5px 10px;border:1px solid #48485c;border-radius:20px;background:#090912e0;font:12px Plex,monospace}
+.chart-open:hover span{color:var(--accent)}
+.chart-notes h4{margin-top:12px}
+.charts small{display:block;text-transform:none;letter-spacing:0;font:13px/1.5 Manrope,sans-serif;color:#a2a3ba}
+#chart-view{width:96vw;max-width:none;max-height:96dvh;overflow:auto}
+#chart-view>div{padding:10px}
+#chart-view strong{font-size:14px}
+#chart-view button{font:20px Arial;padding:6px 12px}
+#chart-view a{margin-left:auto}
+#chart-view img{width:100%;display:block;max-height:calc(96dvh - 64px);object-fit:contain}
+@media(max-width:960px){.study{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:560px){.charts{padding:10px}.chart-tabs button,#chart-view a{padding:8px;font-size:11px}#chart-view strong{font-size:12px}#chart-view button{padding:5px 8px}}
+@media(max-width:480px){.chart-tabs{justify-content:center;gap:4px}.chart-tabs button{padding:9px 5px;font-size:10px}}

@@ -76,3 +76,41 @@ const observer=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'0px 0px -3% 0px'});
 document.querySelectorAll('article,.sectionhead,.split>*,footer .wrap').forEach(el=>observer.observe(el));
+
+const charts = [
+  ['btc-12h', document.querySelector('.chart-open img').alt],
+  ['nvda-1d', 'NVIDIA daily candles with green markers near a December trough followed by a rebound'],
+  ['btc-1h', 'Hourly Bitcoin chart with a local pullback followed by a higher high'],
+  ['btc-band', 'Bitcoin candles across several years over a green price band with volume below'],
+  ['btc-volume', 'Bitcoin price with a long-term magenta curve and volume bars']
+];
+const chartView = document.querySelector('#chart-view');
+const chartTabs = [...document.querySelectorAll('.chart-tabs button')];
+const [previousChart,nextChart,closeChart] = chartView.querySelectorAll('button');
+let selectedChart = 0;
+function showChart(index) {
+  selectedChart = (index + charts.length) % charts.length;
+  const [file,alt] = charts[selectedChart];
+  const url = 'assets/markets/' + file + '.png';
+  chartTabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===selectedChart)));
+  document.querySelectorAll('.chart-notes>div').forEach((note,i)=>note.hidden=i!==selectedChart);
+  for(const img of document.querySelectorAll('.chart-open img,#chart-view img')){
+    img.src=url;
+    img.alt=alt;
+  }
+  chartView.querySelector('strong').textContent=chartTabs[selectedChart].textContent;
+  chartView.querySelector('a').href=url;
+}
+chartTabs.forEach((tab,i)=>tab.onclick=()=>showChart(i));
+document.querySelector('.chart-open').onclick=()=>{
+  showChart(selectedChart);
+  chartView.showModal();
+};
+previousChart.onclick=()=>showChart(selectedChart-1);
+nextChart.onclick=()=>showChart(selectedChart+1);
+closeChart.onclick=()=>chartView.close();
+chartView.onkeydown=e=>{
+  if(e.key==='ArrowLeft')previousChart.click();
+  if(e.key==='ArrowRight')nextChart.click();
+};
+chartView.onclick=e=>{if(e.target===chartView)chartView.close()};
