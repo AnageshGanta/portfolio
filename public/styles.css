@@ -199,7 +199,23 @@ dialog{width:min(92%,690px);padding:0;overflow:hidden}
 .workflow-link{font-size:15px;font-weight:700;color:var(--accent);padding:12px 0}
 .workflow-link:hover{color:white}
 @media(max-width:520px){#content{padding:36px 20px 22px}#content h2{font-size:32px}.example{padding:15px}.switch button{padding:7px 10px}.explore-cue{font-size:11px}}
-#interests .split:has(.markets[open]){display:block}
+#interests .split{grid-template-columns:1fr 1.35fr 1fr;gap:4%}
+#interests .split:has(>details[open]){display:block}
+.compute-intro{padding-top:32px;max-width:780px}
+.compute-intro small{color:var(--accent)}
+.compute-intro h3{font-size:clamp(28px,3vw,44px);margin:8px 0}
+.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.systems>div{--tone:#55ecff;padding:clamp(16px,1.65vw,26px);border-radius:16px;border:1px solid #323243;background:linear-gradient(140deg,color-mix(in srgb,var(--tone) 6%,#0b0b12),#0b0b12 75%);transition:border-color .25s}
+.systems>div:nth-child(2){--tone:#bc96ff}
+.systems>div:nth-child(3){--tone:#ff81cf}
+.systems>div:hover{border-color:var(--tone)}
+.systems small,.systems dd:nth-of-type(3){color:var(--tone)}
+.systems h4{font-size:clamp(21px,1.8vw,28px);letter-spacing:-.04em;margin:6px 0 18px}
+.systems dl{margin:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;row-gap:12px;column-gap:10px;border-top:1px solid #ffffff1f;padding-top:18px}
+.systems dt{font:12px Plex,monospace;color:#aaaac2}
+.systems dd{margin:0;text-align:right;font-size:15px;font-weight:650}
+.computing .compute-note{max-width:800px;padding-bottom:14px}
+@media(max-width:980px){#interests .split{display:block}.systems{grid-template-columns:1fr}.systems dl{row-gap:7px}}
 .study{display:grid;grid-template-columns:1fr 1.6fr;gap:5%;padding:32px 0 24px}
 .study>div{min-width:0}
 .study h3{font-size:clamp(30px,3vw,46px);margin-top:8px}
@@ -225,7 +241,6 @@ dialog{width:min(92%,690px);padding:0;overflow:hidden}
 @media(max-width:960px){.study{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:560px){.charts{padding:10px}.chart-tabs button,#chart-view a{padding:8px;font-size:11px}#chart-view strong{font-size:12px}#chart-view button{padding:5px 8px}}
 @media(max-width:480px){.chart-tabs{justify-content:center;gap:4px}.chart-tabs button{padding:9px 5px;font-size:10px}}
-#interests .split:has(.garage[open]){display:block}
 .garage-nav{margin:24px 0}
 .garage-nav button{padding:10px 20px}
 .build{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:start;padding:4px 0 32px}
