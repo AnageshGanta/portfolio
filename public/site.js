@@ -123,10 +123,7 @@ const builds = {
     ['front','Front view of the A5 with gloss black badges and a front lip'],
     ['workshop','Audi A5 with the hood open in the workshop']
   ],
-  amg: [
-    ['amg','Rear three-quarter view of the black Mercedes-AMG C 43'],
-    ['pair','Mercedes-AMG C 43 alongside the red Audi A5']
-  ]
+  amg: []
 };
 const garageView=document.querySelector('#garage-view');
 const garageMain=document.querySelector('.garage-main');
@@ -145,6 +142,7 @@ function showPhoto(index){
 }
 function showBuild(id){
   photos=builds[id];
+  document.querySelector('.garage-photos').hidden=!photos.length;
   buildTabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.build===id)));
   document.querySelectorAll('[data-car]').forEach(el=>el.hidden=el.dataset.car!==id);
   thumbnails.replaceChildren(...photos.map(([file,alt],i)=>{
@@ -156,7 +154,7 @@ function showBuild(id){
     button.onclick=()=>showPhoto(i);
     return button;
   }));
-  showPhoto(0);
+  if(photos.length)showPhoto(0);
 }
 document.querySelector('.garage').addEventListener('toggle',e=>{
   if(e.target.open && !photos)showBuild('audi');

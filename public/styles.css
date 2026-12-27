@@ -230,6 +230,8 @@ dialog{width:min(92%,690px);padding:0;overflow:hidden}
 .garage-nav button{padding:10px 20px}
 .build{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:start;padding:4px 0 32px}
 .build>div{min-width:0}
+.garage-photos[hidden]~[data-car="amg"]:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:6%}
+@media(max-width:960px){.garage-photos[hidden]~[data-car="amg"]:not([hidden]){grid-template-columns:1fr;gap:8px}}
 .build-notes small{color:var(--accent)}
 .build-notes h3{font-size:clamp(26px,2.55vw,38px);margin:8px 0}
 .build-notes p{font-size:16px}
