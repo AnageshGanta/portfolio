@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320"><rect width="560" height="320" fill="#afc9af"/><circle cx="338" cy="152" r="133" fill="#eb5523"/><g transform="translate(280 173) rotate(19)"><rect x="-110" y="-132" width="220" height="284" fill="#fff6df" stroke="#133d32" stroke-width="4"/></g>
+<g transform="translate(280 173) rotate(4)"><rect x="-110" y="-132" width="220" height="284" fill="#133d32" stroke="#133d32" stroke-width="4"/></g>
+<g transform="translate(280 173) rotate(-11)"><rect x="-110" y="-132" width="220" height="284" fill="#fff6df" stroke="#133d32" stroke-width="4"/></g><g transform="translate(280 173) rotate(-11)" fill="#133d32"><path d="M-88 -109H88v5H-88z"/><text x="-89" y="2" font-family="Georgia,serif" font-weight="bold" font-size="126" letter-spacing="-8">Aa</text><circle cx="77" cy="-7" r="10" fill="#ed5827"/><rect x="-88" y="24" width="80" height="4"/><rect x="7" y="24" width="80" height="4"/>
+<rect x="-88" y="37" width="80" height="4"/><rect x="7" y="37" width="80" height="4"/>
+<rect x="-88" y="50" width="80" height="4"/><rect x="7" y="50" width="80" height="4"/>
+<rect x="-88" y="63" width="80" height="4"/><rect x="7" y="63" width="80" height="4"/>
+<rect x="-88" y="76" width="80" height="4"/><rect x="7" y="76" width="80" height="4"/>
+<rect x="-88" y="89" width="80" height="4"/><rect x="7" y="89" width="80" height="4"/>
+<rect x="-88" y="102" width="48" height="4"/><rect x="7" y="102" width="60" height="4"/></g></svg>

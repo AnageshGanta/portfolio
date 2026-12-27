@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320"><rect width="560" height="320" fill="#ed5827"/><g transform="rotate(-13 280 160)"><path id="film" d="M-60 115H75Q124 115 170 192T300 266H386Q445 266 445 206V158Q445 100 505 100H640" fill="none" stroke="#102f28" stroke-width="54"/><use href="#film" style="stroke:#fff"/><path d="M-60 115H75Q124 115 170 192T300 266H386Q445 266 445 206V158Q445 100 505 100H640" stroke="#ffecd3" stroke-dasharray="6 8" stroke-width="42" fill="none"/><path d="M-60 115H75Q124 115 170 192T300 266H386Q445 266 445 206V158Q445 100 505 100H640" fill="none" stroke="#102f28" stroke-width="30"/>
+<g transform="translate(260 143)" fill="#102f28"><circle r="134"/><circle r="126" fill="#ffecd3"/><circle r="119" stroke="#102f28" fill="none" stroke-width="2"/><g transform="rotate(0)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g>
+<g transform="rotate(60)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g>
+<g transform="rotate(120)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g>
+<g transform="rotate(180)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g>
+<g transform="rotate(240)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g>
+<g transform="rotate(300)"><circle cy="-78" r="32"/><circle cy="-44" r="4" transform="rotate(30)"/></g><circle r="26"/><circle r="15" fill="#ed5827"/><circle r="7"/></g></g></svg>
