@@ -174,20 +174,74 @@ function diagram([title,steps]){
     const route=i===8?'':i===2||i===5?'M104 108v38':row===1?'M0 54h-40':'M208 54h40';
     return `<g transform="translate(${12+col*254} ${12+row*152})">
       ${route?'<path d="'+route+'" stroke="'+color+'" stroke-width="2" marker-end="url(#tip)"/>':''}
+      <g data-node="${i}" role="button" aria-label="Step ${i+1}, ${name}" tabindex="0">
       <rect width="208" height="108" rx="12" fill="#10121f" stroke="${color}" stroke-opacity=".56"/>
       <text x="14" y="26" fill="${color}" font-family="Plex" font-size="14">0${i+1}</text>
       <circle cx="187" cy="21" r="4" fill="${color}"/>
       <text x="14" y="58" font-weight="750" font-size="19" fill="white">${name}</text>
       <text x="14" y="85" font-size="15" fill="#bdbfd8">${note}</text>
-    </g>`;
+    </g></g>`;
   });
   panel.querySelector('strong').textContent=title;
-  view.innerHTML=`<svg role="img" aria-label="${title} workflow. ${steps.map(s=>s.join(', ')).join('. ')}" viewBox="0 0 740 436">
+  view.innerHTML=`<svg role="group" aria-label="${title} workflow" viewBox="0 0 740 436">
     <defs><marker id="tip" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path fill="#eeeaff" d="M0 0L6 3L0 6Z"/></marker></defs>
     <g>${blocks.join('')}</g></svg>`;
 }
 
 let zoom=1,tx=0,ty=0;
+const page=panel.querySelector('.step-page');
+const copy=page.querySelector('.step-copy');
+const [prevStep,backToMap,nextStep]=page.querySelectorAll('button');
+let currentStep=0, previousTap;
+function openStep(index){
+  const [project,steps]=plans[model-1];
+  if(!steps[index])return;
+  currentStep=index;
+  const [tools,description,outcome]=walkthroughs[project][index];
+  copy.querySelector('small').textContent='Step 0'+(index+1)+' / 09';
+  copy.querySelector('h3').textContent=steps[index][0];
+  copy.querySelector('.stack').textContent=tools;
+  copy.querySelector('p').textContent=description;
+  copy.querySelector('p+p').textContent=outcome;
+  prevStep.disabled=index===0;
+  nextStep.disabled=index===steps.length-1;
+  touches.clear();
+  view.hidden=true;
+  page.hidden=false;
+  copy.scrollTop=0;
+  copy.focus({preventScroll:true});
+}
+function overview(){
+  page.hidden=true;
+  view.hidden=false;
+  previousTap=null;
+  fit();
+  view.querySelector('[data-node="'+currentStep+'"]')?.focus({preventScroll:true});
+}
+prevStep.onclick=()=>openStep(currentStep-1);
+nextStep.onclick=()=>openStep(currentStep+1);
+backToMap.onclick=overview;
+page.onkeydown=e=>{
+  if(e.key==='Escape')overview();
+  else if(e.key==='ArrowLeft')openStep(currentStep-1);
+  else if(e.key==='ArrowRight')openStep(currentStep+1);
+  else return;
+  e.preventDefault();
+};
+// The first tap can replace the diagram, so track the release across both views.
+function doubleTap(e){
+  const old=previousTap;
+  previousTap=e;
+  if(old && e.timeStamp-old.timeStamp<385 &&
+    Math.hypot(e.clientX-old.clientX,e.clientY-old.clientY)<24){
+    overview();
+    return true;
+  }
+  return false;
+}
+copy.onpointerup=e=>{if(e.button===0)doubleTap(e)};
+copy.ondblclick=overview;
+view.ondblclick=overview;
 const touches=new Map();
 let tap;
 const clamp=(n,bound)=>Math.max(-bound,Math.min(bound,n));
@@ -229,22 +283,23 @@ view.onlostpointercapture=e=>touches.delete(e.pointerId);
 view.onpointerup=e=>{
   if(!tap || tap.pointerId!==e.pointerId)return;
   tap=null;
+  if(doubleTap(e))return;
   const [x,y]=point(e);
   const col=Math.round((x-tx)/zoom/254),row=Math.round((y-ty)/zoom/152);
   if(Math.abs(col)>1 || Math.abs(row)>1 ||
      Math.abs((x-tx)/zoom-col*254)>104 || Math.abs((y-ty)/zoom-row*152)>54)return;
-  const level=Math.min(3,Math.max(1.6,1050/view.clientWidth));
-  if(zoom===level && tx===-col*254*level && ty===-row*152*level)return fit();
-  zoom=level;tx=-col*254*level;ty=-row*152*level;paint();
+  openStep((row+1)*3+1+(row===0?-col:col));
 };
 view.onwheel=e=>{
   if(!e.ctrlKey && !e.metaKey)return;
   e.preventDefault();magnify(Math.exp(-e.deltaY*.008),...point(e));
 };
 const actions=[()=>magnify(1/1.35),fit,()=>magnify(1.35)];
-panel.querySelectorAll('button').forEach((button,i)=>button.onclick=actions[i]);
+panel.querySelectorAll('.plan-head button').forEach((button,i)=>button.onclick=actions[i]);
 view.onkeydown=e=>{
-  if(arrows[e.key]){
+  if((e.key==='Enter'||e.key===' ') && e.target.hasAttribute('data-node')){
+    openStep(Number(e.target.dataset.node));
+  }else if(arrows[e.key]){
     const [x,y]=arrows[e.key];
     tx+=x*45;ty+=y*45;paint();
   }else if(e.key==='+'||e.key==='=')actions[2]();
@@ -258,6 +313,7 @@ function selectModel(next){
   switches.slice(1,-1).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===model)));
   canvas.hidden=model!==0;
   panel.hidden=!model;
+  page.hidden=true;view.hidden=false;previousTap=null;tap=null;
   touches.clear();grab=null;vx=vy=0;
   if(model){diagram(plans[model-1]);fit()}
   refresh();

@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
+<script defer src="walkthroughs.js"></script>
 <script defer src="knot.js"></script>
 </head>
 <body id="top">
@@ -46,7 +47,18 @@
       <div><button aria-label="Zoom out">−</button><button aria-label="Fit workflow">Fit</button><button aria-label="Zoom in">+</button></div>
     </div>
     <div class="viewport" tabindex="0" aria-label="Drag or use arrow keys to pan. Pinch or use plus and minus to zoom."></div>
-    <small>Drag to pan · Tap a step · Pinch to zoom</small>
+    <div class="step-page" hidden>
+      <div class="step-copy" tabindex="0" aria-labelledby="step-title">
+        <small></small><h3 id="step-title"></h3><div class="stack"></div>
+        <p></p><p></p>
+      </div>
+      <div class="step-controls">
+        <button aria-label="Previous step">←</button>
+        <button>All steps</button>
+        <button aria-label="Next step">→</button>
+      </div>
+    </div>
+    <small class="hint">Drag to pan · Select a step · Double-click to fit</small>
   </div>
   <div class="models" role="group" aria-label="Explore models">
     <button aria-label="Previous model">←</button>
