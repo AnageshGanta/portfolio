@@ -16,10 +16,22 @@ document.querySelectorAll('[data-open]').forEach(button => {
     body.replaceChildren(document.getElementById(id).content.cloneNode(true));
     if (id === 'audit') reconcile(0);
     modal.showModal();
-    modal.scrollTop = 0;
+    body.scrollTop = 0;
   });
 });
 modal.addEventListener('click', event => {
+  const option=event.target.closest('[data-option]');
+  if(option){
+    body.querySelectorAll('[data-option]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===option)));
+    body.querySelectorAll('.example>div').forEach((item,index)=>item.hidden=index!==Number(option.dataset.option));
+  }
+  const workflow=event.target.closest('[data-model]');
+  if(workflow){
+    modal.close();
+    selectModel(Number(workflow.dataset.model));
+    view.focus({preventScroll:true});
+    panel.scrollIntoView({block:'center'});
+  }
   const sample = event.target.closest('[data-sample]');
   if (sample) reconcile(Number(sample.dataset.sample));
   if (event.target === modal) {

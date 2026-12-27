@@ -34,11 +34,11 @@
 </div>
 <div class="heroart">
   <div class="tool-field" aria-hidden="true">
-    <span>Notion</span><span class="key">Python</span><span>FFmpeg</span>
-    <span class="key">SQL</span><span class="key">Agentic AI</span><span>Power BI</span>
-    <span>Jira</span><span>Tableau</span><span>Obsidian</span>
-    <span>Blender</span><span>n8n</span><span class="key">Automation</span>
-    <span>Vercel</span><span>Kokoro</span><span>HyperFrames</span>
+    <span class="near">Notion</span><span>Python</span><span>FFmpeg</span>
+    <span>SQL</span><span>Obsidian</span><span class="key">Agentic AI</span>
+    <span>Jira</span><span class="near">HyperFrames</span><span>Tableau</span>
+    <span>Blender</span><span class="near">n8n</span><span class="key">Automation</span>
+    <span>Vercel</span><span>Kokoro</span><span>Power BI</span>
     <span class="far">HTML</span><span class="far">JavaScript</span><span class="far">CSS</span>
   </div>
   <canvas tabindex="0" aria-label="Wireframe knot. Drag or use arrow keys to rotate. Space stops or starts motion."></canvas>
@@ -67,6 +67,7 @@
     <button title="StudioIQ workflow" aria-label="StudioIQ workflow">III</button>
     <button title="PublishIQ workflow" aria-label="PublishIQ workflow">IV</button>
     <button aria-label="Next model">→</button>
+    <a class="explore-cue" href="#work">Scroll to explore ↓</a>
   </div>
 </div>
 </div>
@@ -74,11 +75,11 @@
 <div class="sectionhead"><h2>Selected projects<span>.</span></h2><small>01 / Work</small></div>
 <div class="projects">
 <article><button data-open="audit" aria-label="Explore SchemaCord"><img src="assets/flow.svg" width="560" height="320" alt=""><span>SchemaCord <b>↗</b></span></button>
-<small>SQL · Python · Data quality</small><p>What can go wrong when every row makes it through a CRM migration? Try a one-record reconciliation.</p></article>
+<small>Python · SQL · Machine learning</small><p>Compare two CRM exports and get a field-by-field audit of missing accounts, lost credits and other migration errors.</p></article>
 <article><button data-open="studio" aria-label="Explore StudioIQ"><img src="assets/reel.svg" width="560" height="320" alt=""><span>StudioIQ <b>↗</b></span></button>
-<small>Automation · Python · FFmpeg</small><p>A production workflow that turns a script into timed narration, animation, subtitles and a private video review.</p></article>
+<small>Creative automation · Audio &amp; video</small><p>Turn an episode brief into mixed podcast audio or a YouTube review cut with synchronized narration, animation and captions.</p></article>
 <article><button data-open="publishing" aria-label="Explore PublishIQ"><img src="assets/print.svg" width="560" height="320" alt=""><span>PublishIQ <b>↗</b></span></button>
-<small>Product design · Web development</small><p>A publishing prototype for adapting a single story into drafts for different audiences, with a human review step.</p></article>
+<small>Editorial automation · Web app</small><p>Manage four versions of one story with automatic draft saving, channel-specific copying and a single export for review.</p></article>
 </div></section>
 <section class="wrap ruled" id="about">
 <div class="sectionhead"><h2>About me<span>.</span></h2><small>02 / Background</small></div>
@@ -100,16 +101,50 @@
 <div class="bottom"><div class="social"><a href="https://www.linkedin.com/in/anagesh-ganta/">LinkedIn ↗</a><a href="https://github.com/AnageshGanta">GitHub ↗</a></div><a href="#top">Back to top ↑</a></div></div></footer>
 </main>
 <dialog id="details" aria-labelledby="detailsTitle"><button id="close" aria-label="Close project">×</button><div id="content"></div></dialog>
-<template id="audit"><small>Data migration / Case study</small><h2 id="detailsTitle">SchemaCord</h2>
-<p>Matching row counts can hide changes in seat totals, renewal dates and account credits. Checking individual fields helps catch these errors.</p>
-<h3>Try a reconciliation</h3><p>A team account has four active seats at $25 each. The destination expects a $100 balance. Switch between two sample exports to see what the row count misses.</p>
+<template id="audit"><small>SchemaCord / Migration assurance</small><h2 id="detailsTitle">SchemaCord</h2>
+<p class="lead">Find out what changed when customer records moved between systems, even when every row made it across.</p>
+<p>Give SchemaCord the legacy export and its CRM counterpart. It checks account identities, balances, seats and renewal dates, then builds a private report that points reviewers to the exact records that need attention.</p>
+<h3>Try a reconciliation</h3><p>Four seats at $25 should transfer as $100. Compare two exports of the same account.</p>
 <div class="switch"><button aria-pressed="true" data-sample="0">First export</button><button aria-pressed="false" data-sample="1">Corrected export</button></div>
 <div class="result" aria-live="polite"></div>
-<p>The full project uses Python to load CSV exports, SQL to check business rules and an offline report to investigate each exception.</p></template>
-<template id="studio"><small>Creative technology / Workflow</small><h2 id="detailsTitle">StudioIQ</h2>
-<p>A change to one sentence can throw off an entire video. I use the recorded speech to decide how many frames each scene needs. That gives the visuals and captions the same clock.</p>
-<h3>Inside the pipeline</h3><ol><li>Break the script into shots, speaker lines and sound cues.</li><li>Generate narration and reuse unchanged recordings.</li><li>Time graphics and animated sequences to the audio.</li><li>Check the 1080p60 export for silence, black frames and timing drift before review.</li></ol></template>
-<template id="publishing"><small>Product design / Prototype</small><h2 id="detailsTitle">PublishIQ</h2>
-<p>A story needs a different opening on each platform. The prototype keeps those versions together, so I can change a teaser without losing the long-form description.</p>
-<h3>What works today</h3><p>Drafts are editable, saved in the browser and exportable as a single document. The prototype keeps publishing manual.</p><h3>What I’d test next</h3><p>Can an editor tell which versions still need review after the original story changes?</p></template>
+<h3>From raw exports to an exception list</h3>
+<p>Python validates the CSVs before SQL matches IDs in both directions. That catches a missing customer even when a newly added account keeps the totals equal. For matched accounts, field checks apply the migration rules, including how fractional credits convert to cents.</p>
+<h3>Investigate a pattern once</h3>
+<p>In the synthetic case study, a decision tree looks for groups of accounts that share a failure. A separate set of records tests whether the pattern holds. That gives the reviewer a mapping rule to investigate before correcting the source and rerunning the audit.</p>
+<p>For customer exports, the audit runs locally without model training. It leaves both files intact and generates an offline HTML report.</p>
+<button class="workflow-link" data-model="1">Explore the reconciliation workflow ↑</button></template>
+
+<template id="studio"><small>StudioIQ / Creative automation</small><h2 id="detailsTitle">StudioIQ</h2>
+<p class="lead">Turn one scripted episode into a mixed audio preview or a 1080p60 YouTube review cut.</p>
+<p>A line of dialogue gets longer. The next sound cue, subtitle and camera move all need to shift. StudioIQ uses the recorded speech as the clock, so a revised take can drive the timing of the entire sequence.</p>
+<div class="switch" aria-label="Production format"><button aria-pressed="true" data-option="0">YouTube video</button><button aria-pressed="false" data-option="1">Podcast audio</button></div>
+<div class="example" aria-live="polite">
+<div><strong>Video review package</strong><p>Preview shots in a browser storyboard before committing to a full render. The video stage combines the animation and mix, embeds subtitles and extracts a thumbnail for review.</p><small>1080p60 MP4 · SRT captions · Thumbnail</small></div>
+<div hidden><strong>Audio-only episode review</strong><p>For a scripted podcast, stop after the audio stage. Listen to the voice performances, pauses, ambience and timed effects in a single MP3. Revise the pacing without waiting for a single frame to render.</p><small>Mixed MP3 · Timed captions</small></div>
+</div>
+<h3>One brief directs the production</h3>
+<p>A writer or AI agent prepares a structured episode brief with dialogue, scenes, pauses and sound cues. Python validates the brief and saves a snapshot of the revision. Kokoro generates voice takes, and the pipeline measures their durations to place captions and effects.</p>
+<h3>See the edit before the render</h3>
+<p>For a hotel mystery, the storyteller can hold a corridor shot through a pause and land a knock just before the next line. Blender builds the space. HyperFrames and GSAP coordinate camera movement, overlays and transitions against the audio timeline.</p>
+<h3>Keep creative decisions with the editor</h3>
+<p>FFmpeg combines the tracks and encodes the review cut. Python and FFprobe check the delivery settings. The editor can review the sound, storyboard or complete episode independently and decide when it’s ready to publish.</p>
+<button class="workflow-link" data-model="2">Explore the production workflow ↑</button></template>
+
+<template id="publishing"><small>PublishIQ / Publishing prototype</small><h2 id="detailsTitle">PublishIQ</h2>
+<p class="lead">Prepare a video description, thumbnail brief and social posts for the same launch in one workspace.</p>
+<p>PublishIQ keeps the creative decisions with the writer and automates the repetitive handoff work. Each channel gets its own headline, body and editorial notes. Switching versions restores the right draft and updates the character count.</p>
+<h3>One story, four openings</h3>
+<p>Explore sample treatments for a fictional episode about an infinite hotel.</p>
+<div class="switch" aria-label="Sample channel"><button data-option="0" aria-pressed="true">YouTube</button><button data-option="1" aria-pressed="false">Thumbnail</button><button data-option="2" aria-pressed="false">Community</button><button data-option="3" aria-pressed="false">X</button></div>
+<div class="example" aria-live="polite">
+<div><strong>The Legend of Hilbert’s Hotel</strong><p>Every room is occupied when a traveler arrives at midnight. The night porter knows how to make space. His instructions sound simple until the first guest tries to follow them.</p></div>
+<div hidden><strong>ROOM FOR ONE MORE?</strong><p>Frame a single brass key against a dark reception desk. Beyond it, a corridor of numbered doors disappears into shadow.</p></div>
+<div hidden><strong>A question for the night shift</strong><p>You run a hotel with infinitely many rooms. Every room is full. One traveler needs a bed. What would you announce over the intercom?</p></div>
+<div hidden><strong>Short post</strong><p>At midnight, a hotel with infinitely many guests handed a stranger the key to room one. Nobody checked out.</p></div>
+</div>
+<h3>Pick up where you left off</h3>
+<p>JavaScript saves edits as JSON in browser storage. The editor restores the drafts on the next visit and prompts for a file export if storage is unavailable.</p>
+<h3>Hand off only what belongs on each channel</h3>
+<p>The Clipboard API pairs the headline with the YouTube description or thumbnail brief. For social posts, it leaves internal labels behind. A single Markdown export bundles all four drafts for review before manual publishing.</p>
+<button class="workflow-link" data-model="3">Explore the editorial workflow ↑</button></template>
 </body></html>
