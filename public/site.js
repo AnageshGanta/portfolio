@@ -79,10 +79,10 @@ document.querySelectorAll('article,.sectionhead,.split>*,footer .wrap').forEach(
 
 const charts = [
   ['btc-12h', document.querySelector('.chart-open img').alt],
-  ['nvda-1d', 'NVIDIA daily candles with green markers near a December trough followed by a rebound'],
   ['btc-1h', 'Hourly Bitcoin chart with a local pullback followed by a higher high'],
-  ['btc-band', 'Bitcoin candles across several years over a green price band with volume below'],
-  ['btc-volume', 'Bitcoin price with a long-term magenta curve and volume bars']
+  ['nvda-1d', 'NVIDIA daily candles with green markers near a December trough followed by a rebound'],
+  ['btc-band', 'Bitcoin across multiple market cycles with my custom green bands'],
+  ['btc-fibma', 'Bitcoin falling toward the purple line of my custom FibMA indicator']
 ];
 const chartView = document.querySelector('#chart-view');
 const chartTabs = [...document.querySelectorAll('.chart-tabs button')];
