@@ -40,7 +40,22 @@
     <span>Vercel</span><span>Kokoro</span><span>HyperFrames</span>
     <span class="far">HTML</span><span class="far">JavaScript</span><span class="far">CSS</span>
   </div>
-  <canvas aria-hidden="true"></canvas><button id="motion" aria-label="Pause animation">Ⅱ</button>
+  <canvas tabindex="0" aria-label="Wireframe knot. Drag or use arrow keys to rotate. Space stops or starts motion."></canvas>
+  <div class="blueprint" hidden>
+    <div class="plan-head"><strong aria-live="polite"></strong>
+      <div><button aria-label="Zoom out">−</button><button aria-label="Fit workflow">Fit</button><button aria-label="Zoom in">+</button></div>
+    </div>
+    <div class="viewport" tabindex="0" aria-label="Drag or use arrow keys to pan. Pinch or use plus and minus to zoom."></div>
+    <small>Drag to pan · Tap a step · Pinch to zoom</small>
+  </div>
+  <div class="models" role="group" aria-label="Explore models">
+    <button aria-label="Previous model">←</button>
+    <button title="Wireframe" aria-label="Wireframe" aria-pressed="true">I</button>
+    <button title="SchemaCord workflow" aria-label="SchemaCord workflow">II</button>
+    <button title="StudioIQ workflow" aria-label="StudioIQ workflow">III</button>
+    <button title="PublishIQ workflow" aria-label="PublishIQ workflow">IV</button>
+    <button aria-label="Next model">→</button>
+  </div>
 </div>
 </div>
 <section id="work" class="wrap ruled">
