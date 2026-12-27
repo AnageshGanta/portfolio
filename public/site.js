@@ -28,3 +28,39 @@ modal.addEventListener('click', event => {
   }
 });
 document.querySelector('#close').onclick = () => modal.close();
+
+const dropdown = document.querySelector('.dropdown');
+const toggle = dropdown.querySelector('button');
+const expand = value => toggle.setAttribute('aria-expanded',String(value));
+let hoverOpened=false;
+dropdown.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse' && toggle.getAttribute('aria-expanded')==='false'){
+    hoverOpened=true;
+    expand(true);
+  }
+});
+dropdown.onpointerleave=e=>{
+  if(e.pointerType==='mouse' && !dropdown.matches(':focus-within')) expand(false);
+  hoverOpened=false;
+};
+toggle.onclick=()=>{
+  expand(hoverOpened || toggle.getAttribute('aria-expanded')==='false');
+  hoverOpened=false;
+};
+document.addEventListener('click',e=>{
+  if(!toggle.contains(e.target)) expand(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){
+    expand(false);
+    toggle.focus();
+  }
+});
+dropdown.onfocusout=e=>{if(!dropdown.contains(e.relatedTarget)) expand(false)};
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries) if(entry.isIntersecting){
+    entry.target.classList.add('arrive');
+    observer.unobserve(entry.target);
+  }
+},{rootMargin:'0px 0px -3% 0px'});
+document.querySelectorAll('article,.sectionhead,.split>*,footer .wrap').forEach(el=>observer.observe(el));
