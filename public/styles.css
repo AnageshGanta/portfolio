@@ -256,3 +256,18 @@ dialog{width:min(92%,690px);padding:0;overflow:hidden}
 #garage-view button:last-child{margin-left:auto}
 @media(max-width:960px){.build{grid-template-columns:1fr;gap:24px}}
 @media(max-width:550px){.parts ul{grid-template-columns:1fr}.thumbs button{width:28%}}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:8%}
+#message-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#message-form label{font-size:14px;font-weight:700}
+#message-form small{font:13px/1.5 Manrope,sans-serif;letter-spacing:normal;text-transform:none;margin-top:-12px}
+#message-form .wide{grid-column:1/-1}
+#message-form :is(input,textarea){width:100%;margin-top:7px;border:1px solid #393949;border-radius:10px;background:#080811;color:white;padding:12px 14px;font:500 16px/1.5 Manrope,sans-serif;resize:vertical}
+#message-form :is(input,textarea):focus{outline:1px solid var(--accent);border-color:var(--accent)}
+#message-form ::placeholder{color:#9292aa}
+.send-row{display:flex;gap:18px;align-items:center}
+.send-row button{flex:none;font-size:15px;font-weight:750}
+.send-row button:disabled{opacity:.6;cursor:wait}
+#message-status{color:var(--accent);font-size:14px}
+#message-status.error{color:#ffa5cb}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:550px){#message-form{grid-template-columns:1fr}.send-row{flex-direction:column;align-items:flex-start;gap:12px}}

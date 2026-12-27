@@ -170,3 +170,47 @@ garageView.onkeydown=e=>{
   if(e.key==='ArrowLeft')prevPhoto.click();
 };
 garageView.onclick=e=>{if(e.target===garageView)garageView.close()};
+
+const messageForm=document.querySelector('#message-form');
+const sendButton=messageForm.querySelector('button');
+const messageStatus=document.querySelector('#message-status');
+messageForm.addEventListener('input',e=>{
+  e.target.setCustomValidity('');
+  messageStatus.textContent='';
+});
+messageForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(sendButton.disabled)return;
+  const fields=[...messageForm.querySelectorAll('[required]')];
+  for(const field of fields){
+    if(!field.value.trim()){
+      field.setCustomValidity('Please enter more than spaces.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const data=Object.fromEntries(new FormData(messageForm));
+  sendButton.disabled=true;
+  fields.forEach(field=>field.readOnly=true);
+  messageStatus.classList.remove('error');
+  messageStatus.textContent='Sending…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),18000);
+  try{
+    const response=await fetch(messageForm.action,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:controller.signal
+    });
+    const result=await response.json();
+    if(!response.ok || result.sent!==true)throw Error();
+    messageForm.reset();
+    messageStatus.textContent='Thanks! Your message was sent.';
+  }catch{
+    messageStatus.classList.add('error');
+    messageStatus.textContent='Couldn’t confirm delivery. Your draft is still here. Please retry or use the email link.';
+  }finally{
+    clearTimeout(timer);
+    fields.forEach(field=>field.readOnly=false);
+    sendButton.disabled=false;
+  }
+});

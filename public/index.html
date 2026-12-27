@@ -186,8 +186,19 @@
 </div>
 </details></div>
 </section>
-<footer id="contact"><div class="wrap"><small>04 / Contact</small><h2>Let’s talk<span>.</span></h2><p>I’m open to roles and collaborations in technical operations, business analysis, workflow automation and market research.</p>
+<footer id="contact"><div class="wrap"><div class="contact-grid"><div><small>04 / Contact</small><h2>Let’s talk<span>.</span></h2><p>I’m open to roles and collaborations in technical operations, business analysis, workflow automation and market research.</p>
 <a class="email" href="mailto:Anagesh.Ganta@Gmail.com">Anagesh.Ganta@Gmail.com ↗</a>
+</div>
+<form id="message-form" method="post" action="/api/contact" aria-label="Contact Anagesh">
+  <label>Your name<input name="name" autocomplete="name" maxlength="100" required placeholder="Full name"></label>
+  <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+  <label class="wide">Message<textarea name="message" rows="5" maxlength="4000" placeholder="What would you like to talk about?" required></textarea></label>
+  <input hidden name="website" tabindex="-1" autocomplete="off">
+  <small class="wide">FormSubmit forwards your name, email and message to my inbox.</small>
+  <div class="wide send-row"><button class="primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+  <div role="status" aria-live="polite" id="message-status"></div></div>
+</form>
+</div>
 <div class="bottom"><div class="social"><a href="https://www.linkedin.com/in/anagesh-ganta/">LinkedIn ↗</a><a href="https://github.com/AnageshGanta">GitHub ↗</a></div><a href="#top">Back to top ↑</a></div></div></footer>
 </main>
 <dialog id="details" aria-labelledby="detailsTitle"><button id="close" aria-label="Close project">×</button><div id="content"></div></dialog>
