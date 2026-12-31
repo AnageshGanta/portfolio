@@ -133,14 +133,14 @@ reduced.onchange=()=>{playing=!reduced.matches;vx=vy=0;refresh()};
 const plans=[
   ['SchemaCord',[
     ['Source exports','Legacy + CRM CSVs'],
-    ['Validate inputs','Headers, types, IDs'],
-    ['Load records','Python import'],
+    ['Set the rules','Credits, tenure, seats'],
+    ['Validate + load','Headers, types, IDs'],
+    ['Profile columns','Ranges + swap warnings'],
     ['Match accounts','Missing or extra IDs'],
     ['Reconcile fields','SQL checks'],
-    ['Flag differences','Seats, credits, dates'],
     ['Inspect report','Trace each exception'],
     ['Resolve errors','Correct upstream'],
-    ['Verify again','Rerun on new exports']
+    ['Verify again','Require a clean run']
   ]],
   ['StudioIQ',[
     ['Story research','Premise + sources'],
@@ -153,16 +153,16 @@ const plans=[
     ['Render master','1080p60 + captions'],
     ['Private review','Sync, levels, picture']
   ]],
-  ['PublishIQ',[
-    ['Story brief','Core idea + audience'],
-    ['Video copy','Title + description'],
-    ['Thumbnail brief','Text + composition'],
-    ['Community post','Audience question'],
-    ['Short post','Adapt for X'],
-    ['Edit versions','Check character count'],
-    ['Save drafts','Browser storage'],
-    ['Editorial review','Revise each version'],
-    ['Manual handoff','Copy or export all']
+  ['Draftspoke',[
+    ['Record work','Commits, notes, entries'],
+    ['Verify evidence','A source for each fact'],
+    ['Pick the update','One item or a milestone'],
+    ['Choose a website','X, Tumblr, Blogger…'],
+    ['Edit the post','Length, tags, labels'],
+    ['Check claims','Evidence + duplicates'],
+    ['Approve the text','One exact version'],
+    ['Publish once','Official APIs or by hand'],
+    ['Save the link','A record of what’s live']
   ]]
 ];
 

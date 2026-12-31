@@ -20,7 +20,7 @@
 <a href="#main" class="skip">Skip to content</a>
 <header><nav class="wrap" aria-label="Main">
 <a class="logo" href="#top" aria-label="Anagesh Ganta home">AG<span>.</span></a>
-<div class="links"><div class="dropdown"><button aria-expanded="false" aria-controls="menu">Projects <span>⌄</span></button><div id="menu"><a href="#work">All projects ↓</a><button data-open="audit">SchemaCord</button><button data-open="studio">StudioIQ</button><button data-open="publishing">PublishIQ</button></div></div><a href="#about">About</a><a href="#interests">Interests</a></div>
+<div class="links"><div class="dropdown"><button aria-expanded="false" aria-controls="menu">Projects <span>⌄</span></button><div id="menu"><a href="#work">All projects ↓</a><button data-open="audit">SchemaCord</button><button data-open="studio">StudioIQ</button><button data-open="publishing">Draftspoke</button></div></div><a href="#about">About</a><a href="#interests">Interests</a></div>
 <a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main id="main">
@@ -65,7 +65,7 @@
     <button title="Wireframe" aria-label="Wireframe" aria-pressed="true">I</button>
     <button title="SchemaCord workflow" aria-label="SchemaCord workflow">II</button>
     <button title="StudioIQ workflow" aria-label="StudioIQ workflow">III</button>
-    <button title="PublishIQ workflow" aria-label="PublishIQ workflow">IV</button>
+    <button title="Draftspoke workflow" aria-label="Draftspoke workflow">IV</button>
     <button aria-label="Next model">→</button>
     <a class="explore-cue" href="#work">Scroll to explore ↓</a>
   </div>
@@ -78,8 +78,8 @@
 <small>Python · SQL · Machine learning</small><p>Compare two CRM exports and get a field-by-field audit of missing accounts, lost credits and other migration errors.</p></article>
 <article><button data-open="studio" aria-label="Explore StudioIQ"><img src="assets/reel.svg" width="560" height="320" alt=""><span>StudioIQ <b>↗</b></span></button>
 <small>Creative automation · Audio &amp; video</small><p>Turn an episode brief into mixed podcast audio or a YouTube review cut with synchronized narration, animation and captions.</p></article>
-<article><button data-open="publishing" aria-label="Explore PublishIQ"><img src="assets/print.svg" width="560" height="320" alt=""><span>PublishIQ <b>↗</b></span></button>
-<small>Editorial automation · Web app</small><p>Manage four versions of one story with automatic draft saving, channel-specific copying and a single export for review.</p></article>
+<article><button data-open="publishing" aria-label="Explore Draftspoke"><img src="assets/print.svg" width="560" height="320" alt=""><span>Draftspoke <b>↗</b></span></button>
+<small>Publishing automation · Web app</small><p>Turn finished project work into posts for X, Tumblr, Blogger and GitHub, with every factual claim tied to evidence and nothing published until I approve it.</p></article>
 </div></section>
 <section class="wrap ruled" id="about">
 <div class="sectionhead"><h2>About me<span>.</span></h2><small>02 / Background</small></div>
@@ -250,6 +250,12 @@
 <div class="result" aria-live="polite"></div>
 <h3>From raw exports to an exception list</h3>
 <p>Python validates the CSVs before SQL matches IDs in both directions. That catches a missing customer even when a newly added account keeps the totals equal. For matched accounts, field checks apply the migration rules, including how fractional credits convert to cents.</p>
+<h3>Set the rules for each migration</h3>
+<p>Credit percentage, minimum tenure and seat counts can come from a small settings file. Every report shows the values it used, so a reviewer knows what “correct” meant for that run. If a setting is missing or out of range, the audit stops before writing a report.</p>
+<h3>Catch data that looks valid but isn’t</h3>
+<p>A column profile lists the row count, distinct values and ranges for both files. The audit also warns when tenure and fee values look swapped, a mistake that can pass every field check. The warning is a prompt to look closer, and some swaps can still slip through.</p>
+<h3>Stop a release that needs review</h3>
+<p>In a scripted migration, a strict mode returns a failing result if the report has any exception or warning. The next step can wait until someone has read it.</p>
 <h3>Investigate a pattern once</h3>
 <p>In the synthetic case study, a decision tree looks for groups of accounts that share a failure. A separate set of records tests whether the pattern holds. That gives the reviewer a mapping rule to investigate before correcting the source and rerunning the audit.</p>
 <p>For customer exports, the audit runs locally without model training. It leaves both files intact and generates an offline HTML report.</p>
@@ -269,25 +275,28 @@
 <p>For a hotel mystery, the storyteller can hold a corridor shot through a pause and land a knock just before the next line. Blender builds the space. HyperFrames and GSAP coordinate camera movement, overlays and transitions against the audio timeline.</p>
 <h3>Keep creative decisions with the editor</h3>
 <p>FFmpeg combines the tracks and encodes the review cut. Python and FFprobe check the delivery settings. The editor can review the sound, storyboard or complete episode independently and decide when it’s ready to publish.</p>
+<p>I’ve also built a YouTube uploader for approved episodes. The approval covers one exact set of video, thumbnail, title and tags, so changing any of them calls for a new one.</p>
 <button class="workflow-link" data-model="2">Explore the production workflow ↑</button></template>
 
-<template id="publishing"><small>PublishIQ / Publishing prototype</small><h2 id="detailsTitle">PublishIQ</h2>
-<p class="lead">Prepare a video description, thumbnail brief and social posts for the same launch in one workspace.</p>
-<p>PublishIQ keeps the creative decisions with the writer and automates the repetitive handoff work. Each channel gets its own headline, body and editorial notes. Switching versions restores the right draft and updates the character count.</p>
-<h3>One story, four openings</h3>
-<p>Explore sample treatments for a fictional episode about an infinite hotel.</p>
-<div class="switch" aria-label="Sample channel"><button data-option="0" aria-pressed="true">YouTube</button><button data-option="1" aria-pressed="false">Thumbnail</button><button data-option="2" aria-pressed="false">Community</button><button data-option="3" aria-pressed="false">X</button></div>
+<template id="publishing"><small>Draftspoke / Evidence-based publishing</small><h2 id="detailsTitle">Draftspoke</h2>
+<p class="lead">Turn finished project work into posts I can back up, then publish them from one screen.</p>
+<p>Draftspoke, formerly PublishIQ, starts with a record of what I did. I can import commits from GitHub or notes from Obsidian and Notion, pick the ones worth sharing and choose a website. The text starts from those records, and I edit it from there.</p>
+<h3>One update, four destinations</h3>
+<p>Explore sample posts for a fictional project called Trailhead.</p>
+<div class="switch" aria-label="Sample destination"><button data-option="0" aria-pressed="true">X</button><button data-option="1" aria-pressed="false">Tumblr</button><button data-option="2" aria-pressed="false">Blogger</button><button data-option="3" aria-pressed="false">GitHub</button></div>
 <div class="example" aria-live="polite">
-<div><strong>The Legend of Hilbert’s Hotel</strong><p>Every room is occupied when a traveler arrives at midnight. The night porter knows how to make space. His instructions sound simple until the first guest tries to follow them.</p></div>
-<div hidden><strong>ROOM FOR ONE MORE?</strong><p>Frame a single brass key against a dark reception desk. Beyond it, a corridor of numbered doors disappears into shadow.</p></div>
-<div hidden><strong>A question for the night shift</strong><p>You run a hotel with infinitely many rooms. Every room is full. One traveler needs a bed. What would you announce over the intercom?</p></div>
-<div hidden><strong>Short post</strong><p>At midnight, a hotel with infinitely many guests handed a stranger the key to room one. Nobody checked out.</p></div>
+<div><strong>Short post</strong><p>Trailhead now works without a signal. Save a map before you leave and your route stays on screen the whole way.</p><small>Length and price shown before publishing</small></div>
+<div hidden><strong>Offline maps are here</strong><p>The last test hike lost signal twenty minutes in. The map didn’t. Trailhead now saves the whole route before you set off.</p><small>Tags · Reblogs off</small></div>
+<div hidden><strong>How Trailhead keeps working offline</strong><p>Trailhead is a route planner for day hikes. This update stores each map on the phone, so losing signal no longer means losing the trail.</p><small>Labels · Reader comments off by default</small></div>
+<div hidden><strong>Offline maps</strong><p>- Save a route and its map before leaving<br>- Follow the route with no connection<br>- Remove saved maps to free up space</p><small>Published as a GitHub release</small></div>
 </div>
-<h3>Pick up where you left off</h3>
-<p>JavaScript saves edits as JSON in browser storage. The editor restores the drafts on the next visit and prompts for a file export if storage is unavailable.</p>
-<h3>Hand off only what belongs on each channel</h3>
-<p>The Clipboard API pairs the headline with the YouTube description or thumbnail brief. For social posts, it leaves internal labels behind. A single Markdown export bundles all four drafts for review before manual publishing.</p>
-<button class="workflow-link" data-model="3">Explore the editorial workflow ↑</button></template>
+<h3>Facts need evidence</h3>
+<p>Each draft is labeled as fact, experience, opinion or future plan. A factual claim can’t be approved without verified work and a source behind it. If I change the text or a fact it relies on, the approval clears.</p>
+<h3>Publish once, on purpose</h3>
+<p>Pressing Publish approves that exact text, posts it through the website’s own API and saves the link. Draftspoke blocks a duplicate post to the same place. If a website doesn’t give a clear answer, it asks me to check before anything is sent again. For Medium, Quora and other sites, it prepares the fields for me to paste.</p>
+<h3>Keep the records on my computer</h3>
+<p>The app runs locally with Next.js, FastAPI and SQLite. Account keys stay in Windows Credential Manager. Drafting help is optional and uses an AI model on the same machine.</p>
+<button class="workflow-link" data-model="3">Explore the publishing workflow ↑</button></template>
 <dialog id="chart-view" aria-label="Enlarged TradingView chart">
   <div><button aria-label="Previous chart">←</button><strong></strong><button aria-label="Next chart">→</button>
   <a target="_blank" rel="noopener">Original ↗</a><button aria-label="Close chart">×</button></div>
