@@ -123,7 +123,15 @@ const builds = {
     ['front','Front view of the A5 with gloss black badges and a front lip'],
     ['workshop','Audi A5 with the hood open in the workshop']
   ],
-  amg: []
+  amg: [
+    ['amg-front','Black Mercedes-AMG C 43 from the front left with red brake calipers'],
+    ['amg-rear','Rear of the C 43 with a carbon fiber spoiler, next to the red Audi A5'],
+    ['amg-side','Side profile of the C 43 in low sun'],
+    ['amg-cabin','C 43 center console and AMG emblem under pink ambient lighting'],
+    ['amg-spoiler','Close view of the carbon fiber spoiler and AMG badge'],
+    ['amg-handle','Carbon fiber door handle on the C 43'],
+    ['amg-door','Mercedes-Benz emblem on the brushed metal door trim']
+  ]
 };
 const garageView=document.querySelector('#garage-view');
 const garageMain=document.querySelector('.garage-main');
