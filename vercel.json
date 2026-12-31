@@ -1,6 +1,8 @@
 {
   "outputDirectory": "public",
   "cleanUrls": true,
+  "crons": [{"path": "/api/daily-test", "schedule": "0 14 * * *"}],
+  "functions": {"api/daily-test.js": {"maxDuration": 60}},
   "headers": [{"source": "/(.*)", "headers": [
     {"key":"X-Content-Type-Options","value":"nosniff"},
     {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},
